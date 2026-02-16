@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register - Attendance System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .container {
+            width: 400px;
+            padding: 40px;
+            border-radius: 15px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            color: #fff;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 40px 12px 12px;
+            border: none;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            box-shadow: 0 0 10px rgba(255,255,255,0.8);
+        }
+
+        .input-group i {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #555;
+            cursor: pointer;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ff9966, #ff5e62);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .link {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .link a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .link a:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            text-align: center;
+            color: yellow;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+    </style>
+
+    <script>
+        function validateRegister() {
+            var role = document.getElementById("role").value;
+            var username = document.getElementById("username").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var confirmPassword = document.getElementById("confirmPassword").value;
+
+            if (!role || !username || !email || !password || !confirmPassword) {
+                document.getElementById("errorMsg").innerHTML = "⚠️ Please fill all fields!";
+                return false;
+            }
+
+            if (password !== confirmPassword) {
+                document.getElementById("errorMsg").innerHTML = "⚠️ Passwords do not match!";
+                return false;
+            }
+
+            alert("✅ Registration Successful!");
+            return true;
+        }
+
+        function togglePassword(id, icon) {
+            var field = document.getElementById(id);
+            if (field.type === "password") {
+                field.type = "text";
+                icon.textContent = "🙈";
+            } else {
+                field.type = "password";
+                icon.textContent = "👁";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Create Account</h2>
+        <form onsubmit="return validateRegister()">
+
+            <div class="input-group">
+                <select id="role">
+                    <option value="">Select Role</option>
+                    <option>Admin</option>
+                    <option>Teacher</option>
+                    <option>Student</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="username" placeholder="Username">
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email">
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="password" placeholder="Password">
+                <i onclick="togglePassword('password', this)">👁</i>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="confirmPassword" placeholder="Confirm Password">
+                <i onclick="togglePassword('confirmPassword', this)">👁</i>
+            </div>
+
+            <div id="errorMsg" class="error"></div>
+
+            <button type="submit" class="btn">Register</button>
+
+            <div class="link">
+                Already have an account? <a href="#">Login</a>
+            </div>
+
+        </form>
+    </div>
+</body>
+</html>
